@@ -49,4 +49,4 @@ APK は `app/build/outputs/apk/debug/` に生成されます。Gradle Wrapper �
 
 ## ライセンス
 
-現時点ではライセンスを指定していません。再利用・再配布の条件については、リポジトリのライセンス情報を確認してください。
+MIT license
