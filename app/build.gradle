@@ -1,0 +1,47 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'jp.midnight.player'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'jp.midnight.player'
+        minSdk 26
+        targetSdk 36
+        versionCode 4
+        versionName '1.3'
+        manifestPlaceholders = [admobAppId: providers.gradleProperty("ADMOB_APP_ID").getOrElse("ca-app-pub-3940256099942544~3347511713")]
+        buildConfigField "String", "BANNER_ID", '"' + providers.gradleProperty("ADMOB_BANNER_ID").getOrElse("ca-app-pub-3940256099942544/9214589741") + '"'
+    }
+    buildFeatures { buildConfig true }
+    if (providers.gradleProperty("DEBUG_KEYSTORE").isPresent()) {
+        signingConfigs {
+            debug {
+                storeFile file(providers.gradleProperty("DEBUG_KEYSTORE").get())
+                storePassword 'android'
+                keyAlias 'debug'
+                keyPassword 'android'
+            }
+        }
+    }
+    if (System.getenv("PLAY_KEYSTORE") && System.getenv("PLAY_KEY_ALIAS") &&
+        System.getenv("PLAY_STORE_PASSWORD") && System.getenv("PLAY_KEY_PASSWORD")) {
+        signingConfigs {
+            release {
+                storeFile file(System.getenv("PLAY_KEYSTORE"))
+                storePassword System.getenv("PLAY_STORE_PASSWORD")
+                keyAlias System.getenv("PLAY_KEY_ALIAS")
+                keyPassword System.getenv("PLAY_KEY_PASSWORD")
+            }
+        }
+        buildTypes.release.signingConfig signingConfigs.release
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+dependencies {
+    implementation 'androidx.activity:activity:1.10.1'
+    implementation 'com.google.android.gms:play-services-ads:25.6.0'
+    implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
+    testImplementation 'junit:junit:4.13.2'
+}
